@@ -1,0 +1,82 @@
+.page { display:flex; gap:0; height:calc(100vh - 56px); overflow:hidden; }
+
+.controls { width:320px; flex-shrink:0; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px; border-right:1px solid var(--line); }
+.controls::-webkit-scrollbar { width:3px; }
+
+.modeRow { display:flex; gap:6px; margin:10px 0; }
+.modeBtn { flex:1; padding:8px; background:var(--ink-3); border:1px solid var(--line); border-radius:var(--r-sm); color:var(--text-3); font-size:12px; font-weight:600; cursor:pointer; font-family:var(--font-body); transition:all 0.2s; }
+.active  { background:var(--volt-dim)!important; color:var(--volt)!important; border-color:rgba(99,170,255,0.3)!important; }
+
+.btnRow { display:flex; gap:8px; }
+.halfBtn { flex:1; }
+
+/* Animation */
+.animProgress { margin-bottom:12px; }
+.animBar { height:6px; background:var(--ink-3); border-radius:10px; overflow:hidden; margin-bottom:6px; }
+.animFill { height:100%; background:linear-gradient(90deg,var(--volt),var(--mint)); border-radius:10px; transition:width 0.5s; }
+.animSteps { font-size:11px; color:var(--text-3); text-align:right; }
+.animBtns { display:flex; gap:6px; }
+
+.currentStep { margin-top:10px; padding:10px; background:var(--volt-dim); border:1px solid rgba(99,170,255,0.2); border-radius:var(--r-sm); }
+.stepLabel { font-size:10px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+.stepNode { font-size:14px; font-weight:700; color:var(--volt); }
+
+/* DSA steps */
+.dsaSteps { display:flex; flex-direction:column; gap:8px; }
+.dsaStep { display:flex; gap:10px; align-items:flex-start; }
+.dsaNum { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--ink); background:currentColor; flex-shrink:0; }
+.c_volt { color:var(--volt); }
+.c_mint { color:var(--mint); }
+.c_amber { color:var(--amber); }
+.c_violet { color:var(--violet); }
+.c_rose { color:var(--rose); }
+.dsaInfo { flex:1; }
+.dsaTitle { font-size:12px; font-weight:700; color:var(--text-1); margin-bottom:2px; }
+.dsaDesc  { font-size:11px; color:var(--text-3); line-height:1.4; }
+
+/* Results */
+.results { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+.results::-webkit-scrollbar { width:3px; }
+
+.statsRow { display:flex; gap:8px; margin-bottom:14px; }
+
+.pathTitle { font-size:11px; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; }
+.pathFlow { display:flex; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:14px; }
+.pathNode { padding:6px 10px; background:var(--ink-3); border:1px solid var(--line); border-radius:var(--r-sm); text-align:center; transition:all 0.3s; }
+.pathNodeActive { background:var(--volt-dim); border-color:var(--volt); }
+.pathNodeSource { background:var(--mint-dim); border-color:var(--mint); }
+.pathNodeDest   { background:var(--rose-dim); border-color:var(--rose); }
+.pathNodeName { font-size:10px; font-weight:600; color:var(--text-1); max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pathNodeId   { font-size:9px; color:var(--text-3); }
+.pathArrow      { color:var(--text-3); font-size:14px; transition:color 0.3s; }
+.pathArrowActive { color:var(--volt); }
+
+.dirRow { display:flex; gap:8px; align-items:flex-start; padding:5px 0; border-bottom:1px solid var(--line-2); }
+.dirRow:last-child { border-bottom:none; }
+.dirNum { min-width:20px; height:20px; background:var(--volt-dim); border-radius:50%; font-size:10px; font-weight:700; color:var(--volt); display:flex; align-items:center; justify-content:center; }
+.dirText { font-size:12px; color:var(--text-2); }
+
+/* Comparison */
+.compareGrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+.compareCard { background:var(--ink-3); border:1px solid var(--line); border-radius:var(--r-md); padding:16px; position:relative; }
+.winner { border-width:2px; }
+.winnerTag { position:absolute; top:-10px; left:50%; transform:translateX(-50%); font-size:10px; font-weight:700; padding:2px 10px; border-radius:10px; white-space:nowrap; }
+.compareName { font-size:14px; font-weight:700; margin-bottom:12px; margin-top:6px; }
+.compareMetrics { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.cMetric { display:flex; justify-content:space-between; align-items:center; }
+.cVal { font-family:var(--font-display); font-size:20px; font-weight:900; }
+.cLbl { font-size:11px; color:var(--text-3); }
+.compareComplexity { margin-top:8px; }
+
+.efficiency { margin-top:4px; }
+.effLabel { font-size:11px; color:var(--text-3); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+.effBar { height:8px; background:var(--ink-3); border-radius:10px; overflow:hidden; margin-bottom:6px; }
+.effFill { height:100%; background:linear-gradient(90deg,var(--mint),var(--volt)); border-radius:10px; transition:width 1s; }
+.effPct { font-size:12px; color:var(--text-2); }
+
+/* Complexity table */
+.complexTable { display:flex; flex-direction:column; gap:0; }
+.cRow { display:grid; grid-template-columns:2fr 1.5fr 1fr 1.5fr; gap:8px; padding:10px 8px; align-items:center; border-radius:var(--r-sm); }
+.cEven { background:rgba(255,255,255,0.02); }
+.cName { font-size:12px; font-weight:600; color:var(--text-1); }
+.cDs   { font-size:11px; color:var(--text-3); }

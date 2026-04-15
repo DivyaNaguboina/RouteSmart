@@ -1,0 +1,61 @@
+.page { padding: 20px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; height: calc(100vh - 56px); }
+
+.statStrip { display: flex; gap: 14px; }
+.statCard {
+  flex: 1;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 14px;
+  text-align: center;
+}
+.statVal { font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+.statLbl { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+.c_volt   { color: var(--volt); }
+.c_mint   { color: var(--mint); }
+.c_rose   { color: var(--rose); }
+.c_amber  { color: var(--amber); }
+.c_violet { color: var(--violet); }
+
+.grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; flex: 1; min-height: 0; }
+
+/* Map card */
+.mapCard {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.mapHeader { padding: 16px 20px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.legendRow { display: flex; gap: 12px; align-items: center; }
+.leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-2); }
+.legDot { width: 9px; height: 9px; border-radius: 50%; }
+.map { flex: 1; min-height: 400px; }
+.mapPlaceholder { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text-3); }
+
+/* Right col */
+.rightCol { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+.rightCol::-webkit-scrollbar { width: 3px; }
+
+/* Blocked */
+.blockedItem { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--rose-dim); border: 1px solid rgba(248,113,113,0.15); border-radius: var(--r-sm); margin-bottom: 6px; }
+.blockedIcon { font-size: 16px; }
+.blockedInfo { flex: 1; }
+.blockedNodes { font-size: 12px; font-weight: 600; color: var(--text-1); }
+.blockedReason { font-size: 11px; color: var(--text-3); }
+
+/* Incidents */
+.incItem { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--amber-dim); border: 1px solid rgba(251,191,36,0.15); border-radius: var(--r-sm); margin-bottom: 6px; }
+.incType { font-size: 18px; }
+.incInfo { flex: 1; }
+.incTitle { font-size: 12px; font-weight: 600; color: var(--text-1); }
+.incRoad  { font-size: 11px; color: var(--text-3); }
+.incVotes { font-size: 11px; color: var(--amber); }
+
+/* Node list */
+.nodeList { max-height: 260px; overflow-y: auto; }
+.nodeItem { display: flex; align-items: center; gap: 8px; padding: 7px 4px; border-bottom: 1px solid var(--line-2); font-size: 12px; }
+.nodeItem:last-child { border-bottom: none; }
+.nodeName { flex: 1; color: var(--text-1); }

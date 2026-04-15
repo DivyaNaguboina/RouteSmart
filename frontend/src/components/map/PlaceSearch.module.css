@@ -1,0 +1,33 @@
+.wrap { position:relative; margin-bottom:4px; }
+
+.box { display:flex; align-items:center; gap:8px; background:var(--ink-3); border:1px solid var(--line); border-radius:var(--r-sm); padding:0 10px; transition:all 0.2s; }
+.box:hover { border-color:rgba(99,170,255,0.3); }
+.focused { background:rgba(99,170,255,0.04); }
+
+.dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; transition:background 0.2s; }
+.input { flex:1; background:transparent; border:none; outline:none; font-family:var(--font-body); font-size:13px; color:var(--text-1); padding:11px 0; }
+.input::placeholder { color:var(--text-3); }
+
+.spinner { width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--volt); border-radius:50%; animation:spin 0.7s linear infinite; flex-shrink:0; }
+.clear { background:none; border:none; color:var(--text-3); cursor:pointer; font-size:12px; padding:2px 4px; border-radius:4px; transition:all 0.15s; }
+.clear:hover { color:var(--rose); background:var(--rose-dim); }
+
+.snappedNote { font-size:10px; color:var(--mint); margin-top:4px; padding-left:4px; }
+
+.dropdown { position:absolute; top:calc(100% + 4px); left:0; right:0; background:var(--ink-2); border:1px solid var(--line); border-radius:var(--r-sm); z-index:1000; max-height:280px; overflow-y:auto; box-shadow:var(--shadow-md); }
+.dropdown::-webkit-scrollbar { width:3px; }
+.dropdown::-webkit-scrollbar-thumb { background:var(--surface); }
+
+.groupHeader { padding:6px 12px; font-size:10px; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:0.5px; background:var(--ink-3); border-bottom:1px solid var(--line-2); }
+
+.item { display:flex; align-items:center; gap:8px; padding:9px 12px; cursor:pointer; transition:background 0.15s; border-bottom:1px solid var(--line-2); }
+.item:last-child { border-bottom:none; }
+.item:hover { background:var(--volt-dim); }
+
+.icon { font-size:14px; flex-shrink:0; }
+.itemInfo { flex:1; min-width:0; }
+.itemName { font-size:12px; font-weight:600; color:var(--text-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.itemType { font-size:10px; color:var(--text-3); }
+.itemFull { font-size:10px; color:var(--text-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.geocodeBadge { font-size:9px; font-weight:700; color:var(--amber); background:var(--amber-dim); padding:2px 5px; border-radius:4px; flex-shrink:0; }

@@ -1,0 +1,413 @@
+/* ══════════════════════════════════════════════════════════════
+   ROUTESMART v4 — DESIGN SYSTEM
+   Theme: Vibrant gradient navigation — like the reference UI
+   Inspired by: Maps & Navigation reference with gradients + cards
+══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ── Dark Mode (default) ─────────────────────────────────────── */
+:root, [data-theme="dark"] {
+  --bg:           #0B0F1A;
+  --bg-2:         #111827;
+  --bg-3:         #1C2333;
+  --card:         #161D2E;
+  --card-2:       #1E2740;
+  --line:         rgba(255,255,255,0.08);
+  --line-2:       rgba(255,255,255,0.04);
+
+  /* Brand gradients */
+  --grad-primary:     linear-gradient(135deg, #6C63FF 0%, #4FC3F7 100%);
+  --grad-success:     linear-gradient(135deg, #11998E 0%, #38EF7D 100%);
+  --grad-danger:      linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+  --grad-amber:       linear-gradient(135deg, #F7971E 0%, #FFD200 100%);
+  --grad-violet:      linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+  --grad-blue:        linear-gradient(135deg, #2193B0 0%, #6DD5FA 100%);
+  --grad-pink:        linear-gradient(135deg, #FF6B6B 0%, #FEA85C 100%);
+  --grad-teal:        linear-gradient(135deg, #0F2027 10%, #203A43 50%, #2C5364 100%);
+
+  /* Solid accents */
+  --blue:         #4FC3F7;
+  --blue-soft:    rgba(79,195,247,0.15);
+  --green:        #38EF7D;
+  --green-soft:   rgba(56,239,125,0.12);
+  --purple:       #A78BFA;
+  --purple-soft:  rgba(167,139,250,0.12);
+  --orange:       #FFD200;
+  --orange-soft:  rgba(255,210,0,0.12);
+  --red:          #FF6B6B;
+  --red-soft:     rgba(255,107,107,0.12);
+  --cyan:         #6DD5FA;
+  --cyan-soft:    rgba(109,213,250,0.12);
+
+  /* Legacy compat */
+  --ink:          var(--bg);
+  --ink-2:        var(--bg-2);
+  --ink-3:        var(--bg-3);
+  --surface:      var(--card);
+  --volt:         var(--blue);
+  --volt-dim:     var(--blue-soft);
+  --volt-glow:    rgba(79,195,247,0.3);
+  --mint:         var(--green);
+  --mint-dim:     var(--green-soft);
+  --amber:        var(--orange);
+  --amber-dim:    var(--orange-soft);
+  --rose:         var(--red);
+  --rose-dim:     var(--red-soft);
+  --violet:       var(--purple);
+  --violet-dim:   var(--purple-soft);
+
+  /* Text */
+  --text-1:       #F1F5F9;
+  --text-2:       #94A3B8;
+  --text-3:       #475569;
+
+  /* Shadows */
+  --shadow-sm:    0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:    0 8px 32px rgba(0,0,0,0.5);
+  --shadow-lg:    0 24px 64px rgba(0,0,0,0.6);
+  --shadow-glow:  0 0 32px rgba(79,195,247,0.15);
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.35);
+}
+
+/* ── Light Mode ──────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:           #F0F4FF;
+  --bg-2:         #FFFFFF;
+  --bg-3:         #F8FAFF;
+  --card:         #FFFFFF;
+  --card-2:       #F1F5FD;
+  --line:         rgba(99,130,220,0.12);
+  --line-2:       rgba(99,130,220,0.06);
+
+  --blue:         #6C63FF;
+  --blue-soft:    rgba(108,99,255,0.1);
+  --green:        #11998E;
+  --green-soft:   rgba(17,153,142,0.1);
+  --purple:       #8E2DE2;
+  --purple-soft:  rgba(142,45,226,0.1);
+  --orange:       #F7971E;
+  --orange-soft:  rgba(247,151,30,0.1);
+  --red:          #FF416C;
+  --red-soft:     rgba(255,65,108,0.1);
+
+  /* Legacy compat light */
+  --ink:          var(--bg);
+  --ink-2:        var(--bg-2);
+  --ink-3:        var(--bg-3);
+  --surface:      var(--card-2);
+  --volt:         var(--blue);
+  --volt-dim:     var(--blue-soft);
+  --volt-glow:    rgba(108,99,255,0.25);
+  --mint:         var(--green);
+  --mint-dim:     var(--green-soft);
+  --amber:        var(--orange);
+  --amber-dim:    var(--orange-soft);
+  --rose:         var(--red);
+  --rose-dim:     var(--red-soft);
+  --violet:       var(--purple);
+  --violet-dim:   var(--purple-soft);
+
+  --text-1:       #0F172A;
+  --text-2:       #475569;
+  --text-3:       #94A3B8;
+
+  --shadow-sm:    0 2px 12px rgba(99,130,220,0.1);
+  --shadow-md:    0 8px 32px rgba(99,130,220,0.15);
+  --shadow-lg:    0 24px 64px rgba(99,130,220,0.2);
+  --shadow-card:  0 4px 24px rgba(99,130,220,0.12);
+}
+
+/* ── Typography ──────────────────────────────────────────────── */
+:root {
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
+
+  --ease:      cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:  cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-1);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes spin       { to { transform: rotate(360deg); } }
+@keyframes fadeUp     { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn     { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse      { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+@keyframes glow-pulse { 0%,100% { box-shadow:0 0 0 0 rgba(79,195,247,0.3); } 50% { box-shadow:0 0 0 8px rgba(79,195,247,0); } }
+@keyframes youHerePulse { 0% { transform:scale(0.6); opacity:0.8; } 70% { transform:scale(2.2); opacity:0; } 100% { transform:scale(0.6); opacity:0; } }
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes slide-in {
+  from { opacity:0; transform:translateX(-12px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.fade-up { animation: fadeUp 0.4s var(--ease-out) both; }
+
+/* ── Gradient Text ───────────────────────────────────────────── */
+.grad-text {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  transition: all 0.25s var(--ease);
+  box-shadow: var(--shadow-card);
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* Gradient card variants */
+.card-grad-blue   { background: linear-gradient(135deg, rgba(79,195,247,0.15) 0%, rgba(108,99,255,0.08) 100%); border-color: rgba(79,195,247,0.25); }
+.card-grad-green  { background: linear-gradient(135deg, rgba(56,239,125,0.12) 0%, rgba(17,153,142,0.08) 100%); border-color: rgba(56,239,125,0.2); }
+.card-grad-purple { background: linear-gradient(135deg, rgba(167,139,250,0.12) 0%, rgba(142,45,226,0.08) 100%); border-color: rgba(167,139,250,0.2); }
+.card-grad-orange { background: linear-gradient(135deg, rgba(255,210,0,0.12) 0%, rgba(247,151,30,0.08) 100%); border-color: rgba(255,210,0,0.2); }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; border: none; border-radius: var(--r-sm);
+  font-family: var(--font-display); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s var(--ease); outline: none;
+  white-space: nowrap; letter-spacing: -0.2px;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+.btn-primary {
+  background: var(--grad-primary); color: white;
+  box-shadow: 0 4px 16px rgba(108,99,255,0.35);
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,99,255,0.45); }
+
+.btn-success {
+  background: var(--grad-success); color: white;
+  box-shadow: 0 4px 16px rgba(56,239,125,0.3);
+}
+.btn-success:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,239,125,0.4); }
+
+.btn-danger {
+  background: var(--grad-danger); color: white;
+  box-shadow: 0 4px 16px rgba(255,65,108,0.3);
+}
+.btn-danger:hover:not(:disabled) { transform: translateY(-2px); }
+
+.btn-ghost {
+  background: var(--card); border: 1px solid var(--line); color: var(--text-2);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--blue-soft); color: var(--blue); border-color: rgba(79,195,247,0.3); }
+
+.btn-lg { padding: 13px 28px; font-size: 15px; border-radius: var(--r-md); }
+.btn-sm { padding: 7px 14px; font-size: 12px; border-radius: var(--r-xs); }
+
+/* ── Gradient Icon Chips ─────────────────────────────────────── */
+.icon-chip {
+  width: 48px; height: 48px;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.ic-blue   { background: var(--grad-primary); }
+.ic-green  { background: var(--grad-success); }
+.ic-red    { background: var(--grad-danger); }
+.ic-amber  { background: var(--grad-amber); }
+.ic-purple { background: var(--grad-violet); }
+.ic-teal   { background: var(--grad-blue); }
+.ic-pink   { background: var(--grad-pink); }
+
+/* ── Stat Chips ──────────────────────────────────────────────── */
+.stat-chip {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: 12px 16px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-md); flex: 1;
+  transition: all 0.2s var(--ease);
+}
+.stat-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.stat-chip-val { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1; }
+.stat-chip-lbl { font-size: 10px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Badges ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+}
+.badge-blue   { background: var(--blue-soft);   color: var(--blue);   border: 1px solid rgba(79,195,247,0.25); }
+.badge-green  { background: var(--green-soft);  color: var(--green);  border: 1px solid rgba(56,239,125,0.2); }
+.badge-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(255,210,0,0.2); }
+.badge-red    { background: var(--red-soft);    color: var(--red);    border: 1px solid rgba(255,107,107,0.2); }
+.badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+
+/* ── Inputs ──────────────────────────────────────────────────── */
+input, select, textarea {
+  font-family: var(--font-body);
+  background: var(--bg-3);
+  color: var(--text-1);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s var(--ease);
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(79,195,247,0.15);
+  background: var(--card);
+}
+input::placeholder { color: var(--text-3); }
+
+/* ── Section Headers ─────────────────────────────────────────── */
+.section-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.section-header-icon {
+  width: 32px; height: 32px; border-radius: var(--r-xs);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; background: var(--blue-soft); flex-shrink: 0;
+}
+.section-header-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-1); }
+.section-header-sub   { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--line); margin: 14px 0; }
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.empty-state { text-align: center; padding: 40px 20px; }
+.empty-state-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.6; }
+.empty-state-text { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+.spinner {
+  border: 2.5px solid var(--line);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block; flex-shrink: 0;
+}
+
+/* ── Gradient pill tabs ──────────────────────────────────────── */
+.pill-tabs { display: flex; gap: 4px; background: var(--bg-3); border-radius: var(--r-lg); padding: 4px; }
+.pill-tab {
+  flex: 1; padding: 9px 12px; border: none; border-radius: var(--r-md);
+  font-family: var(--font-display); font-size: 12px; font-weight: 700;
+  color: var(--text-3); cursor: pointer; background: transparent;
+  transition: all 0.2s var(--ease); white-space: nowrap;
+}
+.pill-tab:hover { color: var(--text-1); background: rgba(255,255,255,0.05); }
+.pill-tab.active {
+  background: var(--grad-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(108,99,255,0.35);
+}
+
+/* ── Leaflet overrides ───────────────────────────────────────── */
+.leaflet-popup-content-wrapper {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-md) !important;
+  color: var(--text-1) !important;
+}
+.leaflet-popup-tip { background: var(--card) !important; }
+.leaflet-popup-close-button { color: var(--text-2) !important; font-size: 16px !important; }
+.leaflet-tooltip {
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-xs) !important;
+  box-shadow: var(--shadow-sm) !important;
+  color: var(--text-1) !important;
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 4px 8px !important;
+}
+.leaflet-control-zoom a {
+  background: white !important;
+  color: #1e293b !important;
+  border-color: rgba(0,0,0,0.15) !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12) !important;
+  transition: all 0.15s !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #f1f5f9 !important;
+  color: #1D4ED8 !important;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+.leaflet-control-attribution {
+  background: rgba(255,255,255,0.85) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+}
+
+/* ── Gradient backgrounds for pages ─────────────────────────── */
+.page-bg-gradient {
+  background: radial-gradient(ellipse at top left, rgba(108,99,255,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at bottom right, rgba(79,195,247,0.06) 0%, transparent 60%),
+              var(--bg);
+}
+
+/* ── Glowing card effect ─────────────────────────────────────── */
+.card-glow-blue   { box-shadow: 0 0 32px rgba(79,195,247,0.12), var(--shadow-card); }
+.card-glow-green  { box-shadow: 0 0 32px rgba(56,239,125,0.12), var(--shadow-card); }
+.card-glow-purple { box-shadow: 0 0 32px rgba(167,139,250,0.12), var(--shadow-card); }
+
+/* ── Noise texture overlay (for depth) ──────────────────────── */
+.noise-overlay::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0; border-radius: inherit;
+}
